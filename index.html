@@ -152,6 +152,22 @@
   .deck.b li a.title:hover { border-color: var(--pink); }
   .deck li p { margin: 6px 0 0; color: var(--muted); max-width: 52ch; }
 
+  .listen { padding-block: 56px 24px; border-top: 1px solid var(--grid); margin-top: 32px; }
+  .listen h2 { margin: 0 0 8px; font-family: var(--display); font-weight: 700; font-size: 2rem; line-height: 1.1; color: var(--pink); }
+  .listen > p { margin: 0 0 20px; color: var(--muted); max-width: 52ch; }
+  .player { border: 1px solid var(--grid); border-radius: 14px; overflow: hidden; background: #140c0e; }
+  .player iframe { display: block; border: 0; }
+  .sc-btn {
+    display: inline-block; margin-top: 18px; padding: 12px 20px;
+    font-family: var(--display); font-weight: 600; text-decoration: none;
+    color: var(--bezel); background: var(--pink); border-radius: 8px;
+  }
+  .sc-btn:hover { background: #ff7fc6; }
+
+  header.top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  header.top nav a { font-family: var(--display); font-weight: 600; text-decoration: none; margin-left: 20px; color: var(--muted); }
+  header.top nav a:hover { color: var(--text); }
+
   .book { padding-block: 56px 24px; border-top: 1px solid var(--grid); margin-top: 32px; }
   .book h2 { margin: 0 0 8px; font-family: var(--display); font-weight: 700; font-size: 2rem; line-height: 1.1; }
   .book > p { margin: 0 0 20px; color: var(--muted); max-width: 52ch; }
@@ -189,6 +205,7 @@
 <body>
 <header class="top wrap">
   <p>zheka0140</p>
+  <nav aria-label="Sections"><a href="#listen">Listen</a><a href="#book">Book me</a></nav>
 </header>
 
 <main>
@@ -233,11 +250,22 @@
           <p>Clips, sessions and whatever is on the decks this week.</p>
         </li>
         <li>
-          <a class="title" href="https://soundcloud.com/zhrrt">SoundCloud: Zhrrt</a>
-          <p>Mixes and tracks will land here as they are uploaded.</p>
+          <a class="title" href="#listen">SoundCloud: Zhrrt</a>
+          <p>Play mixes and tracks right here on the page.</p>
         </li>
       </ul>
     </div>
+  </section>
+
+  <section class="listen wrap" id="listen" aria-labelledby="ls">
+    <h2 id="ls">Listen</h2>
+    <p>Press play for a taste of the latest mixes and tracks, or head over to SoundCloud for the full sets.</p>
+    <div class="player">
+      <!-- To feature one specific mix, replace "https%3A//soundcloud.com/zhrrt" in src with that track's link (e.g. https%3A//soundcloud.com/zhrrt/mix-name). -->
+      <iframe title="Zhrrt on SoundCloud" width="100%" height="400" scrolling="no" frameborder="no" allow="autoplay" loading="lazy"
+        src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/zhrrt&color=%23ff5fb8&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=true"></iframe>
+    </div>
+    <a class="sc-btn" href="https://soundcloud.com/zhrrt">Open Zhrrt on SoundCloud &rarr;</a>
   </section>
 
   <section class="book wrap" id="book" aria-labelledby="bk">
