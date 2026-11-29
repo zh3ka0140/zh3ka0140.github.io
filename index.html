@@ -160,7 +160,7 @@
   .listen { padding-block: 56px 24px; border-top: 1px solid var(--grid); margin-top: 32px; }
   .listen h2 { margin: 0 0 8px; font-family: var(--display); font-weight: 700; font-size: 2rem; line-height: 1.1; color: var(--pink); }
   .listen > p { margin: 0 0 20px; color: var(--muted); max-width: 52ch; }
-  .player { border: 1px solid var(--grid); border-radius: 4px; overflow: hidden; background: var(--panel); }
+  .player { max-width: 720px; border: 1px solid var(--grid); border-radius: 4px; overflow: hidden; background: var(--panel); }
   .player iframe { display: block; border: 0; }
   .sc-btn {
     display: inline-block; margin-top: 18px; padding: 12px 20px;
@@ -210,7 +210,7 @@
 <body>
 <header class="top wrap">
   <p>zheka0140</p>
-  <nav aria-label="Sections"><a href="#listen">Listen</a><a href="#book">Book me</a></nav>
+  <nav aria-label="Sections"><a href="#listen">Latest tracks</a><a href="#book">Book me</a></nav>
 </header>
 <div class="wrap" aria-hidden="true"><div class="hazard"></div></div>
 
@@ -264,12 +264,12 @@
   </section>
 
   <section class="listen wrap" id="listen" aria-labelledby="ls">
-    <h2 id="ls">Listen</h2>
-    <p>Press play for a taste of the latest mixes and tracks, or head over to SoundCloud for the full sets.</p>
+    <h2 id="ls">Latest tracks</h2>
+    <p>New uploads show up here automatically. Press play for a taste, or head to SoundCloud for the full sets.</p>
     <div class="player">
       <!-- To feature one specific mix, replace "https%3A//soundcloud.com/zhrrt" in src with that track's link (e.g. https%3A//soundcloud.com/zhrrt/mix-name). -->
-      <iframe title="Zhrrt on SoundCloud" width="100%" height="400" scrolling="no" frameborder="no" allow="autoplay" loading="lazy"
-        src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/zhrrt&color=%23d4433c&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=true"></iframe>
+      <iframe title="Zhrrt on SoundCloud" width="100%" height="300" scrolling="no" frameborder="no" allow="autoplay" loading="lazy"
+        src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/zhrrt&color=%23d4433c&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false"></iframe>
     </div>
     <a class="sc-btn" href="https://soundcloud.com/zhrrt">Open Zhrrt on SoundCloud &rarr;</a>
   </section>
