@@ -162,6 +162,8 @@
   .listen > p { margin: 0 0 20px; color: var(--muted); max-width: 52ch; }
   .player { max-width: 720px; border: 1px solid var(--grid); border-radius: 4px; overflow: hidden; background: var(--panel); }
   .player iframe { display: block; border: 0; }
+  /* SoundCloud has no dark theme, so flip its white player to dark; hue-rotate keeps the red accent red */
+  .player iframe { filter: invert(.9) hue-rotate(180deg) contrast(.95); }
   .sc-btn {
     display: inline-block; margin-top: 18px; padding: 12px 20px;
     font-family: var(--display); font-weight: 600; text-decoration: none;
@@ -269,7 +271,7 @@
     <div class="player">
       <!-- To feature one specific mix, replace "https%3A//soundcloud.com/zhrrt" in src with that track's link (e.g. https%3A//soundcloud.com/zhrrt/mix-name). -->
       <iframe title="Zhrrt on SoundCloud" width="100%" height="300" scrolling="no" frameborder="no" allow="autoplay" loading="lazy"
-        src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/zhrrt&color=%23d4433c&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false"></iframe>
+        src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/zhrrt&color=%23d4433c&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&show_artwork=false&visual=false"></iframe>
     </div>
     <a class="sc-btn" href="https://soundcloud.com/zhrrt">Open Zhrrt on SoundCloud &rarr;</a>
   </section>
