@@ -5,23 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>zheka0140 | ECE nerd, DJ, producer</title>
 <meta name="description" content="I write scripts, make songs and mix. Electronic music meets code.">
-<meta name="theme-color" content="#1a1210">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a1210'/%3E%3Cpath d='M2 16 Q7 3 12 16 T22 16 T30 16' fill='none' stroke='%23ffa24a' stroke-width='2.5'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#16191a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316191a'/%3E%3Cpath d='M2 16 Q7 3 12 16 T22 16 T30 16' fill='none' stroke='%23e8b923' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bezel: #1a1210;
-    --grid: #35262a;
-    --text: #f3e8dc;
-    --muted: #b19d90;
-    --amber: #ffa24a;
-    --pink: #ff5fb8;
+    --bezel: #16191a;
+    --grid: #2d3536;
+    --text: #dedad2;
+    --muted: #8e9692;
+    --amber: #e8b923;
+    --pink: #d4433c;
     --deckA: 1;
     --deckB: 1;
-    --display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
-    --body: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+    --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+    --panel: #1c2c2f;
+    --brick: #4a362e;
+    --body: "Barlow", "Segoe UI", system-ui, sans-serif;
   }
   * { box-sizing: border-box; }
   html { color-scheme: dark; }
@@ -40,6 +42,9 @@
     outline-offset: 3px;
     border-radius: 4px;
   }
+  h1, h2, .deck li a.title, footer .links a, header.top p, header.top nav a, .fader-row span { text-transform: uppercase; letter-spacing: .04em; }
+  h1 { letter-spacing: .01em; }
+  .hazard { height: 8px; margin-top: 22px; background: repeating-linear-gradient(-45deg, var(--amber) 0 14px, #16191a 14px 28px); opacity: .85; }
   .wrap { max-width: 1120px; margin: 0 auto; padding-inline: 24px; }
 
   header.top { padding-block: 28px 0; }
@@ -73,9 +78,9 @@
   .scope {
     margin-top: 40px;
     border: 1px solid var(--grid);
-    border-radius: 14px;
-    background: #140c0e;
-    box-shadow: inset 0 0 60px rgba(255, 95, 184, .05);
+    border-radius: 4px;
+    background: var(--panel);
+    box-shadow: inset 0 0 80px rgba(0, 0, 0, .45);
     overflow: hidden;
   }
   .scope canvas { display: block; width: 100%; height: clamp(240px, 38vh, 400px); }
@@ -111,16 +116,16 @@
   input[type=range]::-webkit-slider-thumb {
     -webkit-appearance: none; appearance: none;
     width: 30px; height: 44px; margin-top: -19px;
-    background: #f3e8dc; border-radius: 4px;
-    border: 0; box-shadow: 0 2px 0 #9b8576, inset 0 0 0 1px #d9c7b5, inset 0 -3px 0 #1a1210, inset 0 3px 0 #1a1210;
-    background-image: linear-gradient(#1a1210, #1a1210);
+    background: #dedad2; border-radius: 2px;
+    border: 0; box-shadow: 0 2px 0 #6b716e, inset 0 0 0 1px #c4c0b8, inset 0 -3px 0 #16191a, inset 0 3px 0 #16191a;
+    background-image: linear-gradient(#16191a, #16191a);
     background-size: 2px 22px; background-repeat: no-repeat; background-position: center;
-    background-color: #f3e8dc;
+    background-color: #dedad2;
   }
   input[type=range]::-moz-range-thumb {
     width: 30px; height: 44px; border: 0; border-radius: 4px;
-    background: #f3e8dc linear-gradient(#1a1210, #1a1210) center / 2px 22px no-repeat;
-    box-shadow: 0 2px 0 #9b8576;
+    background: #dedad2 linear-gradient(#16191a, #16191a) center / 2px 22px no-repeat;
+    box-shadow: 0 2px 0 #6b716e;
   }
   .hint { margin: 6px 0 0; color: var(--muted); font-size: .95rem; }
 
@@ -155,14 +160,14 @@
   .listen { padding-block: 56px 24px; border-top: 1px solid var(--grid); margin-top: 32px; }
   .listen h2 { margin: 0 0 8px; font-family: var(--display); font-weight: 700; font-size: 2rem; line-height: 1.1; color: var(--pink); }
   .listen > p { margin: 0 0 20px; color: var(--muted); max-width: 52ch; }
-  .player { border: 1px solid var(--grid); border-radius: 14px; overflow: hidden; background: #140c0e; }
+  .player { border: 1px solid var(--grid); border-radius: 4px; overflow: hidden; background: var(--panel); }
   .player iframe { display: block; border: 0; }
   .sc-btn {
     display: inline-block; margin-top: 18px; padding: 12px 20px;
     font-family: var(--display); font-weight: 600; text-decoration: none;
-    color: var(--bezel); background: var(--pink); border-radius: 8px;
+    color: #f1ede6; background: var(--pink); border-radius: 2px; text-transform: uppercase; letter-spacing: .08em;
   }
-  .sc-btn:hover { background: #ff7fc6; }
+  .sc-btn:hover { background: #e85a52; }
 
   header.top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
   header.top nav a { font-family: var(--display); font-weight: 600; text-decoration: none; margin-left: 20px; color: var(--muted); }
@@ -190,10 +195,10 @@
     .deck { transition: none; }
   }
 
-  /* film grain and lamp-light vignette, matching the photos */
+  /* film grain and overcast-alley vignette */
   body::before {
     content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 5;
-    background: radial-gradient(ellipse at 50% 30%, transparent 45%, rgba(10, 4, 6, .55) 100%);
+    background: radial-gradient(ellipse at 50% 30%, transparent 45%, rgba(4, 6, 7, .6) 100%);
   }
   body::after {
     content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 6;
@@ -207,6 +212,7 @@
   <p>zheka0140</p>
   <nav aria-label="Sections"><a href="#listen">Listen</a><a href="#book">Book me</a></nav>
 </header>
+<div class="wrap" aria-hidden="true"><div class="hazard"></div></div>
 
 <main>
   <section class="hero wrap" aria-labelledby="h">
@@ -263,7 +269,7 @@
     <div class="player">
       <!-- To feature one specific mix, replace "https%3A//soundcloud.com/zhrrt" in src with that track's link (e.g. https%3A//soundcloud.com/zhrrt/mix-name). -->
       <iframe title="Zhrrt on SoundCloud" width="100%" height="400" scrolling="no" frameborder="no" allow="autoplay" loading="lazy"
-        src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/zhrrt&color=%23ff5fb8&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=true"></iframe>
+        src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/zhrrt&color=%23d4433c&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=true"></iframe>
     </div>
     <a class="sc-btn" href="https://soundcloud.com/zhrrt">Open Zhrrt on SoundCloud &rarr;</a>
   </section>
@@ -298,7 +304,7 @@
   var deckB = document.getElementById('deckB');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var mix = 0.5, shown = 0.5, w = 0, h = 0, dpr = 1;
-  var AMBER = '#ffa24a', PINK = '#ff5fb8';
+  var AMBER = '#e8b923', PINK = '#d4433c';
 
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -313,16 +319,16 @@
     ctx.lineWidth = 1;
     for (i = 0; i <= cols; i++) {
       x = Math.round(i * w / cols) + .5;
-      ctx.strokeStyle = i === cols / 2 ? '#52393f' : '#2b1f22';
+      ctx.strokeStyle = i === cols / 2 ? '#3d4a4b' : '#26302f';
       ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
     }
     for (i = 0; i <= rows; i++) {
       y = Math.round(i * h / rows) + .5;
-      ctx.strokeStyle = i === rows / 2 ? '#52393f' : '#2b1f22';
+      ctx.strokeStyle = i === rows / 2 ? '#3d4a4b' : '#26302f';
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
     }
     // minor ticks on the centre axes
-    ctx.strokeStyle = '#52393f';
+    ctx.strokeStyle = '#3d4a4b';
     for (i = 0; i < cols * 5; i++) {
       x = Math.round(i * w / (cols * 5)) + .5;
       ctx.beginPath(); ctx.moveTo(x, h / 2 - 4); ctx.lineTo(x, h / 2 + 4); ctx.stroke();
@@ -365,7 +371,7 @@
     ctx.globalAlpha = .35 + .65 * (1 - shown); trace(sigA, AMBER, gA, 2.2, t);
     ctx.globalAlpha = .35 + .65 * shown;       trace(sigB, PINK, gB, 2.2, t);
     ctx.globalAlpha = .9;
-    trace(function (u, tt) { return (sigA(u, tt) * gA + sigB(u, tt) * gB) * .55; }, '#fff0e0', 1, 1.4, t);
+    trace(function (u, tt) { return (sigA(u, tt) * gA + sigB(u, tt) * gB) * .55; }, '#eeeae2', 1, 1.4, t);
     ctx.globalAlpha = 1;
   }
 
